@@ -1,0 +1,58 @@
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+
+public class AppSimple extends JFrame {
+    private DefaultListModel<String> modeloLista;
+    private JList<String> lista;
+    private JTextField campoTexto;
+    private JButton botonAgregar, botonLimpiar;
+
+    public AppSimple() {
+        super("App Simple");
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setSize(350, 250);
+        setLocationRelativeTo(null);
+
+        // Crear modelo y lista
+        modeloLista = new DefaultListModel<>();
+        lista = new JList<>(modeloLista);
+
+        // Crear campo de texto y botones
+        campoTexto = new JTextField(15);
+        botonAgregar = new JButton("Agregar");
+        botonLimpiar = new JButton("Limpiar");
+
+        // Panel para entrada y botones
+        JPanel panelEntrada = new JPanel();
+        panelEntrada.add(campoTexto);
+        panelEntrada.add(botonAgregar);
+        panelEntrada.add(botonLimpiar);
+
+        // Añadir componentes al frame
+        add(new JLabel("Ingrese texto:"), BorderLayout.NORTH);
+        add(new JScrollPane(lista), BorderLayout.CENTER);
+        add(panelEntrada, BorderLayout.SOUTH);
+
+        // Acción botón agregar
+        botonAgregar.addActionListener(e -> {
+            String texto = campoTexto.getText().trim();
+            if (!texto.isEmpty()) {
+                modeloLista.addElement(texto);
+                campoTexto.setText("");
+            }
+        });
+
+        // Acción botón limpiar
+        botonLimpiar.addActionListener(e -> {
+            modeloLista.clear();
+            campoTexto.setText("");
+        });
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            new AppSimple().setVisible(true);
+        });
+    }
+}
